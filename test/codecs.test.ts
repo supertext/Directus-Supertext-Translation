@@ -101,6 +101,15 @@ describe('markdown', () => {
 	});
 });
 
+describe('markdown with hostile whitespace', () => {
+	it('handles a long indented table row in linear time', () => {
+		const line = ' '.repeat(100_000) + '|' + ' '.repeat(100_000) + 'x';
+		const start = Date.now();
+		encode('markdown', `Title\n\n${line}`);
+		expect(Date.now() - start).toBeLessThan(1000);
+	});
+});
+
 describe('field kinds', () => {
 	it('picks a codec from the interface', () => {
 		expect(kindForField({ type: 'string', meta: { interface: 'input' } })).toBe('text');

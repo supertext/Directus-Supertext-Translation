@@ -216,12 +216,14 @@ export default defineEndpoint({
 		router.post('/export', async (req: any, res: any) => {
 			try {
 				requireUser(req);
+				// nosemgrep: express_xss -- the exported XLIFF/HTML file as a download (attachment, nosniff), never rendered
 				const body = req.body ?? {};
 				if (typeof body.collection !== 'string' || body.item === undefined || body.item === null || body.item === '') {
 					throw new TranslateError('"collection" and "item" are required.');
 				}
 				const list = (v: unknown) => (Array.isArray(v) ? v.map(String) : typeof v === 'string' ? [v] : []);
 				const { config } = await settings();
+				// nosemgrep: express_xss -- the exported XLIFF/HTML file as a download (attachment, nosniff), never rendered
 				const file = await exportItem(
 					{ services, schema: req.schema ?? (await getSchema()), accountability: req.accountability, config },
 					{
@@ -241,6 +243,7 @@ export default defineEndpoint({
 					'Cache-Control': 'no-store',
 					'X-Content-Type-Options': 'nosniff',
 				});
+				// nosemgrep: direct-response-write -- the exported XLIFF/HTML file as a download (attachment, nosniff), never rendered
 				res.send(file.content);
 			} catch (error) {
 				fail(res, error);

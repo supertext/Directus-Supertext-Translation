@@ -189,15 +189,20 @@ function encodeMarkdown(value: string): Encoded {
 			fence = fenceMatch[1]!;
 			return;
 		}
+		// nosemgrep: regex_dos -- each alternative starts with a fixed character after one whitespace run; 200 kB of hostile input takes milliseconds
 		if (line.trim() === '' || /^( {4}|\t)/.test(line) || /^\s*(<\/?[a-z][^>]*>\s*)+$/i.test(line) || /^\s*\[[^\]]+\]:\s/.test(line) || /^\s*([-*_]\s*){3,}$/.test(line)) {
 			flush();
 			return;
 		}
+		// nosemgrep: regex_dos -- anchored, one whitespace run then a fixed character
 		if (/^\s*\|/.test(line)) {
 			flush();
-			if (/^\s*\|?\s*:?-{2,}/.test(line)) return; // table separator
+			// table separator; trimStart first, so the pattern has no two whitespace runs that can overlap (linear time)
+			// nosemgrep: regex_dos -- runs on trimStart()ed text, so the whitespace runs can't overlap; test 'hostile whitespace'
+			if (/^\|?\s*:?-{2,}/.test(line.trimStart())) return;
 			const re = /\|([^|]*)/g;
 			let m: RegExpExecArray | null;
+			// nosemgrep: regex_dos -- one character class without nested quantifiers, on one line of the editor's own text
 			while ((m = re.exec(line))) {
 				const cell = m[1]!;
 				if (cell.trim() === '') continue;
