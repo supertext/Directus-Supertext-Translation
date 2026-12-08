@@ -125,12 +125,12 @@ The script inlines Plugin Health 0.4's `config.json` (the dashboard address) int
 
 ### Supertext Plugin Health
 
-[Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health) (`plugin-health/typescript` in the Commando Center repository, package name `supertext-plugin-health`) sends the version reports and the API key check result to the Supertext Commando Center and answers its reachability ping (`InstallationReporter`, `reportsEnabled()`, `reporterState()`, `pingResponse()`; see *Commando Center* below). It has no dependencies and doesn't need the SDK: `src/api/reporting.ts` passes in the SDK's `SDK_VERSION` and a key checker built from the SDK's `checkApiKey()` and `apiKeyFingerprint`. Like the SDK it is a devDependency (`"supertext-plugin-health": "file:vendor/supertext-plugin-health"`) bundled into `dist/`; `vendor/supertext-plugin-health/` holds the built JavaScript, type declarations, a lean `package.json`, `COMMIT` and `VERSION`. Never edit it: fix Plugin Health in Commando-Center-Supertext-Translation/plugin-health and copy it again with `scripts/vendor-plugin-health.sh` (builds it, replaces the copy entirely, updates `package-lock.json` when the version changed):
+[Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health) (`plugin-health/typescript` in the Commando Center repository, package name `supertext-plugin-health`) sends the version reports and the API key check result to the Supertext Commando Center and answers its reachability ping (`InstallationReporter`, `reportsEnabled()`, `reporterState()`, `pingResponse()`; see *Commando Center* below). It has no dependencies and doesn't need the SDK: `src/api/reporting.ts` passes in the SDK's `SDK_VERSION` and a key checker built from the SDK's `checkApiKey()` and `apiKeyFingerprint`. Like the SDK it is a devDependency (`"supertext-plugin-health": "file:vendor/supertext-plugin-health"`) bundled into `dist/`; `vendor/supertext-plugin-health/` holds the built JavaScript, type declarations, a lean `package.json`, `COMMIT` and `VERSION`. Never edit it: fix Plugin Health in PluginHealth-Supertext-Translation/plugin-health and copy it again with `scripts/vendor-plugin-health.sh` (builds it, replaces the copy entirely, updates `package-lock.json` when the version changed):
 
 ```bash
 scripts/vendor-plugin-health.sh plugin-health-v0.4.0   # a release tag
 scripts/vendor-plugin-health.sh                        # latest main of the Commando Center repository
-PLUGIN_HEALTH_DIR=/path/to/Commando-Center-Supertext-Translation scripts/vendor-plugin-health.sh   # a local clone, as it is
+PLUGIN_HEALTH_DIR=/path/to/PluginHealth-Supertext-Translation scripts/vendor-plugin-health.sh   # a local clone, as it is
 ```
 
 Then run the unit and integration tests and note the update in `CHANGELOG.md`.
@@ -151,7 +151,7 @@ The stand-ins (`test/fakeSupertext.ts`, `test/integration/fake-supertext-server.
 
 ### Commando Center: version reports, key check, ping
 
-Protocol: [Commando-Center-Supertext-Translation](https://github.com/Supertext/Commando-Center-Supertext-Translation) → `docs/DEVELOPER.md` → *Report protocol*; Supertext Plugin Health's `InstallationReporter` and `pingResponse()` implement it, with the SDK's `checkApiKey()` and `apiKeyFingerprint` as the key checker (the SDK client gets `SUPERTEXT_API_URL` and the extension's User-Agent); `src/api/reporting.ts` only supplies what Directus knows:
+Protocol: [PluginHealth-Supertext-Translation](https://github.com/Supertext/PluginHealth-Supertext-Translation) → `docs/DEVELOPER.md` → *Report protocol*; Supertext Plugin Health's `InstallationReporter` and `pingResponse()` implement it, with the SDK's `checkApiKey()` and `apiKeyFingerprint` as the key checker (the SDK client gets `SUPERTEXT_API_URL` and the extension's User-Agent); `src/api/reporting.ts` only supplies what Directus knows:
 
 - **Setting:** `SUPERTEXT_VERSION_REPORTS` (default on; `reportsEnabled()`), read from the raw environment first like the other settings. Off: no reports, ping 404. `SUPERTEXT_REPORT_URL` sends reports elsewhere (tests).
 - **Report fields:** `site_url` = `PUBLIC_URL` (absolute), else the request's protocol and host; plugin `Directus-Supertext-Translation` with the version from `package.json`; system `Directus` with the version of the running `directus` package (`process.argv[1]` → its `package.json`, else resolved from the project); `sdk_version` = the bundled SDK's `SDK_VERSION`; `callback.url` = `<site>/supertext/ping`.

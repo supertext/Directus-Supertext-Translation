@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies Supertext Plugin Health (TypeScript, built JavaScript) into vendor/supertext-plugin-health.
-# Source: https://github.com/Supertext/Commando-Center-Supertext-Translation (plugin-health/typescript).
+# Source: https://github.com/Supertext/PluginHealth-Supertext-Translation (plugin-health/typescript).
 #
 #   scripts/vendor-plugin-health.sh                  # latest main
 #   scripts/vendor-plugin-health.sh <commit|branch>  # a tag (plugin-health-vX.Y.Z), branch or commit
@@ -19,7 +19,7 @@ trap 'rm -rf "$work"' EXIT
 if [ -n "${PLUGIN_HEALTH_DIR:-}" ]; then
   src="$(cd "$PLUGIN_HEALTH_DIR" && pwd)"
 else
-  git clone -q https://github.com/Supertext/Commando-Center-Supertext-Translation "$work/center"
+  git clone -q https://github.com/Supertext/PluginHealth-Supertext-Translation "$work/center"
   git -C "$work/center" checkout -q "$ref"
   src="$work/center"
 fi
@@ -52,9 +52,9 @@ printf '%s\n' "$version" > "$dest/VERSION"
 cat > "$dest/README.md" <<README
 # Supertext Plugin Health (bundled copy)
 
-Built JavaScript of the TypeScript part of [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health) (\`plugin-health/typescript\`), version $version, commit \`$commit\`. \`package.json\` makes it the \`supertext-plugin-health\` devDependency that the extension build bundles into \`dist/\`.
+Built JavaScript of the TypeScript part of [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health) (\`plugin-health/typescript\`), version $version, commit \`$commit\`. \`package.json\` makes it the \`supertext-plugin-health\` devDependency that the extension build bundles into \`dist/\`.
 
-Don't edit these files: fix it in Commando-Center-Supertext-Translation/plugin-health, then run \`scripts/vendor-plugin-health.sh\`.
+Don't edit these files: fix it in PluginHealth-Supertext-Translation/plugin-health, then run \`scripts/vendor-plugin-health.sh\`.
 README
 # package-lock.json records the linked package's version: update it when that changed.
 if [ "$(node -p "(require('./package-lock.json').packages['$dest'] || {}).version")" != "$version" ]; then
