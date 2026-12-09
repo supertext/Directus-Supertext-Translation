@@ -1,5 +1,7 @@
 # Directus Supertext Translation
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17898/badge)](https://www.bestpractices.dev/projects/17898)
+
 AI translation for [Directus](https://directus.io) 12 by [Supertext](https://www.supertext.com). Adds a **Translate with Supertext** box to the item form: pick the languages, click *Translate*, review the translations in Directus's own Translations field and save. A Flow operation translates in bulk or automatically.
 
 ![Demo: an English article in Directus, Translate with Supertext into German and French, the German version in the Translations field, saved](docs/images/demo.gif)
@@ -113,3 +115,5 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=directus): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
