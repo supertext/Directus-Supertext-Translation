@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed
+
+- The bundled Markdown parser `marked` is 18.4.1 (was 18.3.0) and the HTML parser `node-html-parser` 9.0.17 (was 9.0.7).
+
 ### Security
 
 - Markdown fields: a line with very long runs of spaces before a table cell no longer takes seconds to read (linear-time check for table separators).

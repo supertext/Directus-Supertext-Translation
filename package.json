@@ -81,10 +81,10 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "vue": "3.5.43",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   },
   "dependencies": {
-    "marked": "^18.3.0",
-    "node-html-parser": "^9.0.7"
+    "marked": "^18.4.1",
+    "node-html-parser": "^9.0.17"
   }
 }
