@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
-- The bundled Markdown parser `marked` is 18.4.1 (was 18.3.0) and the HTML parser `node-html-parser` 9.0.17 (was 9.0.7).
+- The bundled Markdown parser `marked` is 18.4.2 (was 18.3.0) and the HTML parser `node-html-parser` 9.0.22 (was 9.0.7).
 
 ### Security
 
