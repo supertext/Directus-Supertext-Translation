@@ -75,7 +75,7 @@
   },
   "devDependencies": {
     "@directus/extensions-sdk": "^18.1.2",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "supertext-plugin-health": "file:vendor/supertext-plugin-health",
     "supertext-sdk": "file:vendor/supertext-sdk",
     "typescript": "^5.9.3",
