@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
+- Version reports and the ping answer name the plugin by its slug, `directus-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Directus-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - The bundled Markdown parser `marked` is 18.4.2 (was 18.3.0) and the HTML parser `node-html-parser` 9.0.22 (was 9.0.7).
 
 ### Security

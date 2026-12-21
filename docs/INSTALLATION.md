@@ -69,7 +69,7 @@ JSON values can be written as they are, commas included (Directus would normally
 
 **The API key check** runs whether or not version information is sent: when Directus first runs the extension's code with a key it hasn't checked yet (the key in `SUPERTEXT_API_KEY` is compared by a fingerprint kept in the database, never the key itself), on **Test connection**, and when Supertext rejects the key during a translation. It's Supertext's cost-free `features` call; nothing is translated or billed. The Supertext page shows the latest result with its time: *the connection works*, *Supertext rejected the API key* (with the links to create an account and generate a key), *no API key is set*, *Supertext can't be reached* or *Supertext answered with an error*.
 
-**The ping endpoint** `GET <PUBLIC_URL>/supertext/ping?challenge=…` is public (no login) and answers only `{"ok":true,"plugin":"Directus-Supertext-Translation","challenge":"…"}`, so Supertext can see that the site is reachable from the internet. It returns nothing else: no versions, no settings, no data.
+**The ping endpoint** `GET <PUBLIC_URL>/supertext/ping?challenge=…` is public (no login) and answers only `{"ok":true,"plugin":"directus-supertext-translation","challenge":"…"}`, so Supertext can see that the site is reachable from the internet. It returns nothing else: no versions, no settings, no data.
 
 The extension keeps its state (what was reported last, the latest key check, the languages chosen on the Supertext page) in a small table `supertext_state` that it creates in the Directus database on first use. Directus lists it as an unmanaged table in the data model; don't add it as a collection.
 

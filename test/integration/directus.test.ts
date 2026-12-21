@@ -228,7 +228,7 @@ describe('Commando Center', () => {
 		const ok = await fetch(`${directus.url}/supertext/ping?challenge=abcdefghijklmnop1234`);
 		expect(ok.status).toBe(200);
 		expect(ok.headers.get('cache-control')).toBe('no-store');
-		expect(await ok.json()).toEqual({ ok: true, plugin: 'Directus-Supertext-Translation', challenge: 'abcdefghijklmnop1234' });
+		expect(await ok.json()).toEqual({ ok: true, plugin: 'directus-supertext-translation', challenge: 'abcdefghijklmnop1234' });
 		const bad = await fetch(`${directus.url}/supertext/ping?challenge=<script>`);
 		expect(bad.status).toBe(400);
 		expect(await bad.json()).toEqual({ ok: false });
@@ -245,7 +245,7 @@ describe('Commando Center', () => {
 			schema: 1,
 			event: 'installed',
 			site_url: directus.url,
-			plugin: { name: 'Directus-Supertext-Translation' },
+			plugin: { name: 'directus-supertext-translation' },
 			system: { name: 'Directus', version: '12.7.0' },
 			runtime: { name: 'Node.js' },
 			api_key_configured: true,

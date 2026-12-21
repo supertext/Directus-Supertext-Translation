@@ -62,7 +62,7 @@ describe('Reporting', () => {
 		const first = await reporting.run('onRequest', config, 'https://cms.example.ch');
 		expect(first?.event).toBe('installed');
 		expect(first?.check?.status).toBe('ok');
-		expect(reports[0]).toMatchObject({ event: 'installed', plugin: { name: 'Directus-Supertext-Translation' }, system: { name: 'Directus' }, callback: { url: 'https://cms.example.ch/supertext/ping' } });
+		expect(reports[0]).toMatchObject({ event: 'installed', plugin: { name: 'directus-supertext-translation' }, system: { name: 'Directus' }, callback: { url: 'https://cms.example.ch/supertext/ping' } });
 		expect(reports[0].sdk_version).toBe(SDK_VERSION);
 		expect(JSON.stringify(reports)).not.toContain('k1');
 		expect(rows.get('reporter')).toContain('"reportedKeyStatus":"ok"');
@@ -114,7 +114,7 @@ describe('Reporting', () => {
 		const reporting = new Reporting({ env: {}, database: db, logger });
 		const ok = reporting.ping('abcdefghijklmnop1234');
 		expect(ok.status).toBe(200);
-		expect(JSON.parse(ok.body)).toEqual({ ok: true, plugin: 'Directus-Supertext-Translation', challenge: 'abcdefghijklmnop1234' });
+		expect(JSON.parse(ok.body)).toEqual({ ok: true, plugin: 'directus-supertext-translation', challenge: 'abcdefghijklmnop1234' });
 		expect(reporting.ping('short').status).toBe(400);
 		expect(reporting.ping(['x']).status).toBe(400);
 	});

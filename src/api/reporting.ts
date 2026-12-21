@@ -22,6 +22,8 @@ import type { SupertextConfig } from './config.js';
 import { extensionVersion } from './version.js';
 
 export const PLUGIN_NAME = 'Directus-Supertext-Translation';
+/** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+export const PLUGIN_SLUG = 'directus-supertext-translation';
 export const STATE_TABLE = 'supertext_state';
 const STATE_KEY = 'reporter';
 /** Path of the ping route below Directus' public URL (endpoint id `supertext`). */
@@ -155,7 +157,7 @@ export class Reporting {
 
 	/** The ping route's answer. */
 	ping(challenge: unknown): PingResponse {
-		return pingResponse(typeof challenge === 'string' ? challenge : null, { plugin: PLUGIN_NAME, enabled: this.enabled });
+		return pingResponse(typeof challenge === 'string' ? challenge : null, { plugin: PLUGIN_SLUG, enabled: this.enabled });
 	}
 
 	reporter(config: SupertextConfig, url: string, languages?: LanguageMapping[]): InstallationReporter {
@@ -169,7 +171,7 @@ export class Reporting {
 		return new InstallationReporter({
 			enabled: this.enabled,
 			siteUrl: url,
-			plugin: { name: PLUGIN_NAME, version: extensionVersion() ?? '0.0.0' },
+			plugin: { name: PLUGIN_SLUG, version: extensionVersion() ?? '0.0.0' },
 			system: { name: 'Directus', version: directusVersion() },
 			sdkVersion: SDK_VERSION,
 			callbackUrl: `${url}/${PING_PATH}`,
