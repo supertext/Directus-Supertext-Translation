@@ -1,6 +1,6 @@
 # Directus 12 demo with the Supertext extension built from this repository.
 # Build context: repository root.
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 COPY vendor ./vendor
@@ -9,7 +9,7 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npx directus-extension build
 
-FROM directus/directus:12.7.0@sha256:f197911d949a37d882f781b0381955b851c86625435014cd67bdaf3eabcff2a7
+FROM directus/directus:12.8.0@sha256:6bb943bdbcbce928bde9e58c7c66c93e939f2178b4731eba3e6ca2d1aeae5365
 USER root
 COPY --from=build /src/dist /directus/extensions/directus-extension-supertext-translation/dist
 COPY package.json /directus/extensions/directus-extension-supertext-translation/package.json

@@ -7,10 +7,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Changed
 
 - Version reports and the ping answer name the plugin by its slug, `directus-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Directus-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
-- The bundled Markdown parser `marked` is 18.4.2 (was 18.3.0) and the HTML parser `node-html-parser` 9.0.22 (was 9.0.7).
+- The bundled Markdown parser `marked` is 18.4.4 (was 18.3.0) and the HTML parser `node-html-parser` 9.0.22 (was 9.0.7).
+- Supertext SDK 0.8.3 (was 0.7.0). *Import translation*: a link or image address that is exactly the source's address is accepted as it is (SDK 0.8.2), so such segments no longer come back as invalid markup.
+- Tested with Directus 12.8.0: the demo and the integration tests moved from Directus 12.7.0 to 12.8.0; Directus extensions SDK 18.1.3, `vue-tsc` 3.4.4, Playwright 1.66.1 for the docs and end-to-end scripts, Semgrep 1.190.0 in the security scan.
 
 ### Security
 
+- Build and test tooling only (nothing in the shipped bundle): `axios` and `postcss-selector-parser` in the extensions SDK's build tools, and `axios`, `mysql2`, `papaparse`, `sanitize-html` and `semver` in the integration tests' Directus, are forced to fixed releases.
 - Markdown fields: a line with very long runs of spaces before a table cell no longer takes seconds to read (linear-time check for table separators).
 - The Supertext endpoint no longer returns the text of unexpected server errors; the app shows a plain message (all four interface languages) and the details stay in the Directus log.
 

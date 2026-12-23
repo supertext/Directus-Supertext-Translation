@@ -3,11 +3,16 @@
   "private": true,
   "description": "A real Directus for the integration tests (see docs/DEVELOPER.md)",
   "dependencies": {
-    "directus": "12.7.0"
+    "directus": "12.8.0"
   },
   "overrides": {
     "zod@4": "^4.6.7",
     "@opentelemetry/core@2": "^2.12.0",
-    "ws": "^8.23.1"
+    "ws": "^8.23.1",
+    "axios": "^1.23.0",
+    "mysql2": "^3.27.0",
+    "papaparse": "^5.7.2",
+    "sanitize-html": "^2.19.0",
+    "semver@7": "^7.8.6"
   }
 }

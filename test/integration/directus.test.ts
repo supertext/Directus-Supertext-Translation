@@ -246,7 +246,7 @@ describe('Commando Center', () => {
 			event: 'installed',
 			site_url: directus.url,
 			plugin: { name: 'directus-supertext-translation' },
-			system: { name: 'Directus', version: '12.7.0' },
+			system: { name: 'Directus', version: '12.8.0' },
 			runtime: { name: 'Node.js' },
 			api_key_configured: true,
 			api_key_check: { status: 'ok', http_status: 200 },
